@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -16,10 +17,15 @@ from grok_pulse.cli import app
 
 ROOT = Path(__file__).resolve().parents[1]
 runner = CliRunner()
+# Typer's rich help highlighter styles each dash, so "--topic" is not contiguous
+# when color is on. GitHub Actions sets that (typer forces a terminal when
+# GITHUB_ACTIONS is set). Compare the text with the color codes removed.
+_ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 
 def combined(result) -> str:
-    return (result.output or "") + (getattr(result, "stderr", None) or "")
+    text = (result.output or "") + (getattr(result, "stderr", None) or "")
+    return _ANSI.sub("", text)
 
 
 @pytest.fixture(autouse=True)
