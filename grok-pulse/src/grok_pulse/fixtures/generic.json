@@ -1,0 +1,30 @@
+{
+  "id": "resp_fixture_generic",
+  "object": "response",
+  "model": "grok-4.7",
+  "status": "completed",
+  "citations": [
+    "https://example.com/grok-pulse/demo",
+    "https://x.com/grok_pulse_demo/status/1860000000000000000"
+  ],
+  "output": [
+    {
+      "id": "rs_resp_fixture_generic",
+      "type": "reasoning",
+      "summary": []
+    },
+    {
+      "id": "msg_resp_fixture_generic",
+      "type": "message",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"headline\": \"What changed on {{topic}} in this lookback window\", \"summary\": \"Demo fixture for {{topic}}. Grok Pulse uses this stand-in when the topic does not have a hand-written fixture. A live run replaces this paragraph with developments, X posts, and market notes gathered through web_search and x_search.\", \"key_developments\": [{\"title\": \"{{topic}} stayed on the watchlist\", \"detail\": \"No hand-written fixture was available, so this development shows how a live result is rendered.\"}], \"x_discussion\": {\"sentiment\": \"neutral\", \"summary\": \"Demo mode does not read X. A live briefing summarizes posts that mention {{topic}} inside the lookback window.\", \"notable_posts\": [{\"author\": \"@grok_pulse_demo\", \"text\": \"Placeholder post for {{topic}}. Live mode cites posts returned by x_search.\", \"url\": \"https://x.com/grok_pulse_demo/status/1860000000000000000\"}]}, \"market_signals\": [{\"signal\": \"No live market print in demo mode\", \"detail\": \"Set XAI_API_KEY and rerun without --dry-run to ask Grok for current market signals on {{topic}}.\"}]}",
+          "annotations": []
+        }
+      ]
+    }
+  ]
+}

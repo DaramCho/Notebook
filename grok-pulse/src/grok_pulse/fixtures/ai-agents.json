@@ -1,0 +1,47 @@
+{
+  "id": "resp_fixture_ai_agents",
+  "object": "response",
+  "model": "grok-4.7",
+  "status": "completed",
+  "citations": [
+    "https://openai.com/index/agent-runtime-traces",
+    "https://x.com/OpenAI/status/1861000000000000001",
+    "https://www.theinformation.com/articles/enterprise-agent-budgets",
+    "not-a-url"
+  ],
+  "output": [
+    {
+      "id": "rs_resp_fixture_ai_agents",
+      "type": "reasoning",
+      "summary": []
+    },
+    {
+      "id": "msg_resp_fixture_ai_agents",
+      "type": "message",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"headline\": \"Agent products are growing up: traces, budgets, and narrower tool loops\", \"summary\": \"Over the last day, the practical story in AI agents moved away from open-ended autonomy and toward systems that record every tool call, grade the trace, and stop when a task budget is spent. Framework chatter clustered around MCP servers for internal data, while operators asked for clearer failure modes when a browser or ticket tool hangs.\", \"key_developments\": [{\"title\": \"Hosted trace grading shows up in agent runtimes\", \"detail\": \"Developer write-ups describe agent SDKs that store a step-by-step trace of tool calls and let teams grade those traces against a task rubric, instead of judging only the final message.\"}, {\"title\": \"MCP servers spread into design and warehouse workflows\", \"detail\": \"New server announcements focus on narrow jobs: reading a warehouse table, filing a ticket, or pulling a design token. The pattern is a small, permissioned tool list rather than a general computer-use loop.\"}, {\"title\": \"Teams pilot per-task agent budgets\", \"detail\": \"Operators are capping tool calls and wall-clock time per task after incidents where an agent retried a failing browser action until the queue piled up.\"}], \"x_discussion\": {\"sentiment\": \"mixed\", \"summary\": \"Posts praise visible traces and complain that demos still hide the cost of a long tool loop. The tone is curious, not euphoric: people want a replay button more than a fully autonomous employee.\", \"notable_posts\": [{\"author\": \"@OpenAI\", \"text\": \"Thread walking through a multi-step tool trace, including a failed browser step shown next to the grader's score.\", \"url\": \"https://x.com/OpenAI/status/1861000000000000001\"}, {\"author\": \"@github\", \"text\": \"Developers comparing MCP servers for issue trackers say the useful ones expose three or four calls and refuse everything else.\", \"url\": \"https://x.com/github/status/1861000000000000003\"}]}, \"market_signals\": [{\"signal\": \"Budget language is replacing seat-count language\", \"detail\": \"Buyer notes talk about a monthly cap on agent tool calls for support teams, which reads more like usage-based infrastructure than a per-seat copilot.\"}, {\"signal\": \"Narrow vertical agents are the ones with price tags\", \"detail\": \"Announcements that name a system of record are the ones attaching a paid pilot. General do-anything agents are still framed as previews.\"}]}",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://openai.com/index/agent-runtime-traces",
+              "title": "Agent runtime traces",
+              "start_index": 0,
+              "end_index": 1
+            },
+            {
+              "type": "url_citation",
+              "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+              "title": "MCP specification",
+              "start_index": 2,
+              "end_index": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

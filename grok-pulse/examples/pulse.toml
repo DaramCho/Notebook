@@ -1,0 +1,21 @@
+# grok-pulse config. CLI flags override these values.
+# Topics that omit x_handles or keywords inherit the top-level lists.
+
+model = "grok-4.7"
+lookback_days = 2
+output_dir = "briefings"
+format = "both" # md, json, or both
+timeout_seconds = 90
+
+x_handles = ["OpenAI"]
+keywords = ["agents"]
+
+[[topics]]
+name = "AI agents"
+x_handles = ["OpenAI", "github"]
+keywords = ["agent framework", "MCP"]
+
+[[topics]]
+name = "HBM memory"
+# x_handles omitted, so the top-level handle list is used.
+keywords = ["HBM3E", "SK hynix"]
