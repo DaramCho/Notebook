@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/DaramCho/Notebook/blob/main/grok-pulse/schema/briefing.schema.json",
+  "title": "GrokPulseBriefing",
+  "description": "Daily technology and market briefing written by grok-pulse to briefings/YYYY-MM-DD.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "as_of",
+    "model",
+    "mode",
+    "lookback_days",
+    "notice",
+    "topics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "description": "Schema version. Breaking changes increment this string."
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "UTC timestamp when the file was produced, YYYY-MM-DDTHH:MM:SSZ."
+    },
+    "as_of": {
+      "type": "string",
+      "description": "Briefing date, YYYY-MM-DD. The lookback window ends on this date."
+    },
+    "model": {
+      "type": "string",
+      "description": "Model id requested. The default is grok-4.7."
+    },
+    "mode": {
+      "enum": ["live", "dry-run", "mock", "demo"],
+      "description": "live calls the xAI API. dry-run, mock, and demo use bundled fixtures and do not use the network."
+    },
+    "lookback_days": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of calendar days in the window, ending on as_of and including that date."
+    },
+    "notice": {
+      "type": ["string", "null"],
+      "description": "Present for offline modes. Null for a live briefing."
+    },
+    "topics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/topic" }
+    }
+  },
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic",
+        "headline",
+        "summary",
+        "key_developments",
+        "x_discussion",
+        "market_signals",
+        "sources"
+      ],
+      "properties": {
+        "topic": { "type": "string" },
+        "headline": { "type": "string" },
+        "summary": { "type": "string" },
+        "key_developments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/development" }
+        },
+        "x_discussion": { "$ref": "#/$defs/discussion" },
+        "market_signals": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/signal" }
+        },
+        "sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
+    "development": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "detail"],
+      "properties": {
+        "title": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    },
+    "discussion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sentiment", "summary", "notable_posts"],
+      "properties": {
+        "sentiment": {
+          "type": "string",
+          "description": "positive, negative, mixed, neutral, or unknown. Other model values are kept."
+        },
+        "summary": { "type": "string" },
+        "notable_posts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/post" }
+        }
+      }
+    },
+    "post": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "text", "url"],
+      "properties": {
+        "author": { "type": "string" },
+        "text": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signal", "detail"],
+      "properties": {
+        "signal": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "title", "kind"],
+      "properties": {
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "kind": {
+          "enum": ["web", "x"],
+          "description": "x for x.com and twitter.com URLs, otherwise web."
+        }
+      }
+    }
+  }
+}

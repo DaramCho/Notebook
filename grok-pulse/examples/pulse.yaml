@@ -1,0 +1,24 @@
+# Same settings as pulse.toml, in YAML.
+model: grok-4.7
+lookback_days: 2
+output_dir: briefings
+format: both
+timeout_seconds: 90
+
+x_handles:
+  - OpenAI
+keywords:
+  - agents
+
+topics:
+  - name: AI agents
+    x_handles:
+      - OpenAI
+      - github
+    keywords:
+      - agent framework
+      - MCP
+  - topic: HBM memory
+    keywords:
+      - HBM3E
+      - SK hynix

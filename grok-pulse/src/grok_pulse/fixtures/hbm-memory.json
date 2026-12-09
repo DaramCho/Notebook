@@ -1,0 +1,39 @@
+{
+  "id": "resp_fixture_hbm_memory",
+  "object": "response",
+  "model": "grok-4.7",
+  "status": "completed",
+  "citations": [
+    "https://www.reuters.com/technology/memory-makers-hbm-packaging-2026-12-07",
+    "https://x.com/nvidia/status/1862000000000000001",
+    "https://www.trendforce.com/news/2026/12/07/hbm3e-allocation"
+  ],
+  "output": [
+    {
+      "id": "rs_resp_fixture_hbm_memory",
+      "type": "reasoning",
+      "summary": []
+    },
+    {
+      "id": "msg_resp_fixture_hbm_memory",
+      "type": "message",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "{\"headline\": \"HBM stays on the critical path for accelerator deliveries\", \"summary\": \"Memory makers are still allocating HBM3E to a short list of accelerator customers, and packaging, not wafer starts, is the constraint people keep citing. Secondary-market chatter points to firm prices into early 2027, while buyers of older HBM generations are being quoted longer lead times as capacity is steered to the newest stack.\", \"key_developments\": [{\"title\": \"Advanced packaging remains the bottleneck\", \"detail\": \"Notes from the supply chain keep pointing at CoWoS-class packaging slots and HBM stack assembly, rather than a shortage of DRAM wafers, as the reason accelerator shipments slip.\"}, {\"title\": \"HBM3E volume is concentrated in a few qualifications\", \"detail\": \"Suppliers are described as running qualified 8-high and 12-high HBM3E for named accelerator programs first, with everyone else waiting on the next capacity tranche.\"}, {\"title\": \"Older HBM is not getting cheaper on cue\", \"detail\": \"Buyers looking at HBM2E and early HBM3 for inference cards report that those parts are not clearing at a discount, because the same lines are being upgraded toward HBM3E.\"}], \"x_discussion\": {\"sentiment\": \"mixed\", \"summary\": \"Traders and hardware engineers agree supply is tight. They disagree on whether 2027 capacity announcements are real relief or a slide-deck date. Skepticism shows up whenever a post quotes a fully ramped quarter without a packaging number.\", \"notable_posts\": [{\"author\": \"@nvidia\", \"text\": \"Data-center thread reminding followers that accelerator lead times still follow HBM and packaging allocation, not GPU die alone.\", \"url\": \"https://x.com/nvidia/status/1862000000000000001\"}, {\"author\": \"@MicronTech\", \"text\": \"Replies to a capacity update ask how much of the new HBM output is already spoken for by existing qualifications.\", \"url\": \"https://x.com/MicronTech/status/1862000000000000002\"}]}, \"market_signals\": [{\"signal\": \"Prices for HBM3E are described as firm, not promotional\", \"detail\": \"Desk commentary in the fixture window has sellers holding quotes and buyers pulling some demand forward rather than waiting on a price cut.\"}, {\"signal\": \"Capex talk is about packaging tools, not only DRAM nodes\", \"detail\": \"Market notes tie memory-maker capex commentary to bonders, stacking, and test capacity, the equipment that determines whether wafer output becomes shippable HBM.\"}]}",
+          "annotations": [
+            {
+              "type": "url_citation",
+              "url": "https://www.semianalysis.com/p/hbm-packaging-bottleneck",
+              "title": "HBM packaging notes",
+              "start_index": 0,
+              "end_index": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
